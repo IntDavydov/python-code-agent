@@ -19,13 +19,13 @@ def get_files_info(working_dir, directory="."):
         dir_label = "current" if directory == "." else f"'{directory}'"
         print(f"Result for {dir_label} directory")
         for filename in os.listdir(target_dir):
-            filePath = os.path.join(target_dir, filename)
-            is_dir = os.path.isdir(filePath)
-            size = os.path.getsize(filePath)
+            file_path = os.path.join(target_dir, filename)
+            is_dir = os.path.isdir(file_path)
+            size = os.path.getsize(file_path)
 
             print(f"- {filename}: file_size={size} bytes, is_dir={is_dir}")
-    except:
-        return f"Error: cannot list file metadata"
+    except Exception as e:
+        return f"Error: cannot list file metadata: {e}"
 
 
 schema_get_files_info = types.FunctionDeclaration(

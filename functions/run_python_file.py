@@ -54,10 +54,11 @@ schema_run_python_file = types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="File path name for example something.txt to overwrite/write data to",
             ),
-            "content": types.Schema(
-                type=types.Type.STRING,
-                description="This text will be written to a file overwrites its contents or creating new file with this content",
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                description="Array of extra arguments for the script to run for example --verbose or 'read the contents of main.txt in pkg directory' ",
             ),
         },
+        required=["file_path"],
     ),
 )

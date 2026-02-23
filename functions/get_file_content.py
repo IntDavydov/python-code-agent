@@ -35,8 +35,9 @@ schema_get_file_content = types.FunctionDeclaration(
         properties={
             "file_path": types.Schema(
                 type=types.Type.STRING,
-                description="File path name for example something.txt",
+                description="File path name for example something.txt this will be used to compose path to file and than read this file contents",
             ),
         },
+        required=["file_path"],
     ),
 )

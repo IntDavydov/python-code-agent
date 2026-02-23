@@ -25,8 +25,8 @@ ai_response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents=messages,
     config=types.GenerateContentConfig(
-        tools=[available_functions],
-        system_instruction=system_prompt),
+        tools=[available_functions], system_instruction=system_prompt
+    ),
 )
 
 usage_metadata = ai_response.usage_metadata
@@ -43,5 +43,5 @@ if args.verbose:
 if ai_response.function_calls:
     for function_call in ai_response.function_calls:
         print(f"Calling function: {function_call.name}({function_call.args})")
-
-print(f"Response: \n{ai_response.text}")
+else:
+    print(f"Response: \n{ai_response.text}")

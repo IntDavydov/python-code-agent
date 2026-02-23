@@ -35,10 +35,6 @@ schema_write_file = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "working_dir": types.Schema(
-                type=types.Type.STRING,
-                description="The restricted area(directory) to overwrite/write files within.",
-            ),
             "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="File path name for example something.txt to overwrite/write data to",
@@ -48,5 +44,6 @@ schema_write_file = types.FunctionDeclaration(
                 description="This text will be written to a file overwrites its contents or creating new file with this content",
             ),
         },
+        required=["file_path", "content"],
     ),
 )
