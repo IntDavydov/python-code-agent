@@ -33,10 +33,6 @@ schema_get_file_content = types.FunctionDeclaration(
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "working_dir": types.Schema(
-                type=types.Type.STRING,
-                description="The restricted area(directory) to read files within.",
-            ),
             "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="File path name for example something.txt",

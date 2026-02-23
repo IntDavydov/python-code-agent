@@ -46,14 +46,10 @@ def run_python_file(working_dir, file_path, args=None):
 
 schema_run_python_file = types.FunctionDeclaration(
     name="run_python_file",
-    description="Safely executes a Python script within a restricted directory, capturing its output and handling errors while enforcing path sandboxing and execution timeouts.",
+    description="Safely executes a Python script, capturing its output and handling errors while enforcing path sandboxing and execution timeouts.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={
-            "working_dir": types.Schema(
-                type=types.Type.STRING,
-                description="The restricted area(directory) to overwrite/write files within.",
-            ),
             "file_path": types.Schema(
                 type=types.Type.STRING,
                 description="File path name for example something.txt to overwrite/write data to",
