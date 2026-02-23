@@ -10,7 +10,7 @@ print(res)
 res = get_file_content("calculator", "pkg/calculator.py")
 print(res)
 
-res = get_file_content("calculator", "/bin/cat") 
+res = get_file_content("calculator", "/bin/cat")
 print(res)
 
 res = get_file_content("calculator", "pkg/does_not_exist.py")

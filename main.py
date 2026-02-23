@@ -3,6 +3,7 @@ import argparse
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from prompts import system_prompt
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
@@ -11,7 +12,7 @@ if not api_key:
     raise RuntimeError("GEMINI_API_KEY is not defined")
 
 parser = argparse.ArgumentParser(description="ChatBot")
-parser.add_argument("user_prompt", type=str, help='User prompt')
+parser.add_argument("user_prompt", type=str, help="User prompt")
 parser.add_argument("--verbose", action="store_true", help="Enable verbose output")
 args = parser.parse_args()
 
@@ -21,7 +22,8 @@ client = genai.Client(api_key=api_key)
 
 ai_response = client.models.generate_content(
     model="gemini-2.5-flash",
-    contents=messages
+    contents=messages,
+    config=types.GenerateContentConfig(system_instruction=system_prompt),
 )
 
 usage_metadata = ai_response.usage_metadata
