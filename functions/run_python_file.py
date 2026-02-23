@@ -56,6 +56,7 @@ schema_run_python_file = types.FunctionDeclaration(
             ),
             "args": types.Schema(
                 type=types.Type.ARRAY,
+                items=types.Schema(type=types.Type.STRING),
                 description="Array of extra arguments for the script to run for example --verbose or 'read the contents of main.txt in pkg directory' ",
             ),
         },
